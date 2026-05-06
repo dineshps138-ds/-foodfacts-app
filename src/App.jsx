@@ -1,52 +1,37 @@
-import { useState } from 'react'
-import SearchBar from './components/SearchBar'
-import FoodList from './components/FoodList'
+import { useReducer } from 'react'
+import { Routes, Route } from 'react-router-dom'
+import NavBar from './components/NavBar'
+import HomePage from './pages/HomePage'
+import DetailPage from './pages/DetailPage'
+import SavedPage from './pages/SavedPage'
+
+function savedReducer(state, action) {
+  switch (action.type) {
+    case 'ADD':
+      if (state.some(p => p.code === action.product.code)) {
+        return state
+      }
+      return [...state, action.product]
+    case 'REMOVE':
+      return state.filter(p => p.code !== action.code)
+    default:
+      return state
+  }
+}
 
 function App() {
-  const [results, setResults] = useState([])
-  const [loading, setLoading] = useState(false)
-  const [hasSearched, setHasSearched] = useState(false)
-
-  const handleSearch = async (query) => {
-    setHasSearched(true)
-    setLoading(true)
-
-    try {
-      const url = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(
-        query,
-      )}&json=1&page_size=10`
-      const response = await fetch(url)
-      const data = await response.json()
-      const products = data.products ?? []
-      const filteredProducts = products.filter(
-        (product) => product?.product_name?.trim(),
-      )
-      setResults(filteredProducts)
-    } catch (error) {
-      console.error('Something went wrong:', error)
-      setResults([])
-    } finally {
-      setLoading(false)
-    }
-  }
+  const [saved, dispatch] = useReducer(savedReducer, [])
 
   return (
-    <div className="app-shell">
-      <header className="hero">
-        <h1>🥗 FoodFacts</h1>
-        <p>Search any food name and see nutrition facts from Open Food Facts.</p>
-      </header>
-
-      <SearchBar onSearch={handleSearch} />
-
-      {loading && <p className="status-message">Loading nutrition data…</p>}
-      {!loading && !hasSearched && (
-        <p className="status-message">
-          Search for a food above to see nutrition info.
-        </p>
-      )}
-
-      {hasSearched && <FoodList products={results} />}
+    <div>
+      <NavBar savedCount={saved.length} />
+      <main>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/product/:barcode" element={<DetailPage saved={saved} dispatch={dispatch} />} />
+          <Route path="/saved" element={<SavedPage saved={saved} dispatch={dispatch} />} />
+        </Routes>
+      </main>
     </div>
   )
 }

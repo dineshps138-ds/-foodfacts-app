@@ -1,8 +1,15 @@
+import { useNavigate } from 'react-router-dom'
+
 function FoodCard({ product }) {
-  const { product_name, brands, nutriments, image_small_url } = product
+  const navigate = useNavigate()
+  const { product_name, brands, nutriments, image_small_url, code } = product
+
+  const handleClick = () => {
+    navigate(`/product/${code}`)
+  }
 
   return (
-    <article className="food-card">
+    <article className="food-card" onClick={handleClick} style={{ cursor: 'pointer' }}>
       {image_small_url ? (
         <img
           className="food-card-image"

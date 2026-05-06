@@ -62,14 +62,17 @@ button {
 }
 
 .search-form {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 12px;
   margin: 0 auto 28px;
   max-width: 720px;
 }
 
-.search-form input {
+.search-input-wrap {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+}
+
+.search-input-wrap input {
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 16px 18px;
@@ -79,13 +82,13 @@ button {
   transition: border-color 0.2s ease;
 }
 
-.search-form input:focus {
+.search-input-wrap input:focus {
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 4px rgba(63, 114, 175, 0.12);
 }
 
-.search-form button {
+.search-input-wrap button {
   border: none;
   background: var(--accent);
   color: white;
@@ -96,7 +99,7 @@ button {
   transition: background 0.2s ease;
 }
 
-.search-form button:hover {
+.search-input-wrap button:hover {
   background: var(--accent-dark);
 }
 
