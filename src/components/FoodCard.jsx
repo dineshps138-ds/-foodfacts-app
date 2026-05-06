@@ -1,48 +1,48 @@
+import Card from '@mui/material/Card'
+import CardContent from '@mui/material/CardContent'
+import CardMedia from '@mui/material/CardMedia'
+import CardActionArea from '@mui/material/CardActionArea'
+import Typography from '@mui/material/Typography'
+import Chip from '@mui/material/Chip'
 import { useNavigate } from 'react-router-dom'
 
 function FoodCard({ product }) {
   const navigate = useNavigate()
-  const { product_name, brands, nutriments, image_small_url, code } = product
 
   const handleClick = () => {
-    navigate(`/product/${code}`)
+    navigate(`/product/${product.code}`)
   }
 
   return (
-    <article className="food-card" onClick={handleClick} style={{ cursor: 'pointer' }}>
-      {image_small_url ? (
-        <img
-          className="food-card-image"
-          src={image_small_url}
-          alt={product_name || 'Food image'}
-        />
-      ) : (
-        <div className="food-card-image placeholder">No image</div>
-      )}
-
-      <div className="food-card-content">
-        <h2>{product_name || 'Unknown product'}</h2>
-        <p className="food-brand">{brands || 'Unknown brand'}</p>
-        <div className="nutrition-grid">
-          <div>
-            <span>Calories</span>
-            <strong>{nutriments?.['energy-kcal_100g'] ?? 'N/A'} kcal</strong>
-          </div>
-          <div>
-            <span>Protein</span>
-            <strong>{nutriments?.proteins_100g ?? 'N/A'} g</strong>
-          </div>
-          <div>
-            <span>Carbs</span>
-            <strong>{nutriments?.carbohydrates_100g ?? 'N/A'} g</strong>
-          </div>
-          <div>
-            <span>Fat</span>
-            <strong>{nutriments?.fat_100g ?? 'N/A'} g</strong>
-          </div>
-        </div>
-      </div>
-    </article>
+    <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+      <CardActionArea onClick={handleClick} sx={{ flexGrow: 1 }}>
+        {product.image_small_url && (
+          <CardMedia
+            component="img"
+            height="140"
+            image={product.image_small_url}
+            alt={product.product_name}
+            sx={{ objectFit: 'contain', p: 1 }}
+          />
+        )}
+        <CardContent>
+          <Typography variant="h6" gutterBottom>
+            {product.product_name || 'Unknown Product'}
+          </Typography>
+          <Typography variant="body2" color="text.secondary" gutterBottom>
+            {product.brands || 'Unknown Brand'}
+          </Typography>
+          {product.nutriments?.['energy-kcal_100g'] && (
+            <Chip
+              label={`${Math.round(product.nutriments['energy-kcal_100g'])} kcal / 100g`}
+              size="small"
+              color="primary"
+              variant="outlined"
+            />
+          )}
+        </CardContent>
+      </CardActionArea>
+    </Card>
   )
 }
 

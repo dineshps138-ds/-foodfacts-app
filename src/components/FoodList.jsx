@@ -1,16 +1,24 @@
+import Grid from '@mui/material/Grid'
 import FoodCard from './FoodCard'
+import Typography from '@mui/material/Typography'
 
 function FoodList({ products }) {
   if (!products.length) {
-    return <p className="empty-state">No results found. Try a different search.</p>
+    return (
+      <Typography color="text.secondary">
+        No results found. Try a different search.
+      </Typography>
+    )
   }
 
   return (
-    <div className="food-list">
+    <Grid container spacing={3}>
       {products.map((product) => (
-        <FoodCard key={product.code || product._id || product.product_name} product={product} />
+        <Grid item xs={12} sm={6} md={4} key={product.code || product._id || product.product_name}>
+          <FoodCard product={product} />
+        </Grid>
       ))}
-    </div>
+    </Grid>
   )
 }
 
